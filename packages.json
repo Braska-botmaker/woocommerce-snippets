@@ -1,0 +1,56 @@
+{
+    "packages": [
+        {
+            "slug": "package-selling",
+            "name": "Package selling",
+            "description": "Sell products by the package while stock and prices stay in units: package prices, stock in packages, and the package size on product cards.",
+            "snippets": [
+                "Unit price to package price",
+                "Stock quantity per package display",
+                "Units per package shortcode"
+            ]
+        },
+        {
+            "slug": "multilingual",
+            "name": "Multilingual (WPML / WCML)",
+            "description": "Fixes and helpers for multilingual and multi-currency stores: order email language, currency by checkout country, a language switcher, and WPML fixes for CartFlows and Bricks.",
+            "snippets": [
+                "Order email language by country",
+                "WCML currency by checkout country",
+                "Language switcher shortcode",
+                "CartFlows WPML original flow",
+                "Bricks WPML builder page language"
+            ]
+        },
+        {
+            "slug": "checkout-and-emails",
+            "name": "Checkout & emails",
+            "description": "Extra information at checkout and in customer order emails.",
+            "snippets": [
+                "Custom pickup point checkout note",
+                "Custom order email notice"
+            ]
+        },
+        {
+            "slug": "catalog-and-product-page",
+            "name": "Catalog & product page",
+            "description": "Cleaner shop archives and product pages: filters without dead ends, recommendations that can be bought, custom taxonomies in the attributes table, and clean attribute imports.",
+            "snippets": [
+                "Bricks archive filters available options",
+                "Recommendations only in stock",
+                "Product taxonomy rows in attributes table",
+                "WP All Import create missing attribute terms"
+            ]
+        },
+        {
+            "slug": "security-and-performance",
+            "name": "Security & performance",
+            "description": "Keep bots out of the cart and usernames out of public view.",
+            "snippets": [
+                "Block bots from cart actions",
+                "Hide usernames from visitors",
+                "Link previews without author"
+            ]
+        }
+    ]
+}

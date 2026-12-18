@@ -1,0 +1,45 @@
+name: Release packages
+
+# Builds the snippet packages defined in packages.json and attaches them to
+# the GitHub release: one Code Snippets import file and one .zip per package,
+# plus "all-snippets". Runs when a release is published; can also be run by
+# hand (Actions -> Release packages -> Run workflow) to download the files as
+# a workflow artifact without releasing anything.
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: Build and attach packages
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Build packages
+        env:
+          VERSION: ${{ github.event.release.tag_name || github.sha }}
+        run: python3 tools/build_packages.py --out dist --version "$VERSION"
+
+      - name: Attach to the release
+        if: github.event_name == 'release'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: gh release upload "$TAG" dist/* --clobber
+
+      - name: Upload as workflow artifact
+        if: github.event_name == 'workflow_dispatch'
+        uses: actions/upload-artifact@v4
+        with:
+          name: packages
+          path: dist/

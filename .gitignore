@@ -19,3 +19,6 @@ Desktop.ini
 
 # Logs
 *.log
+
+# Built release packages (tools/build_packages.py)
+/dist/

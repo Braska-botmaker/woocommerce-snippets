@@ -26,14 +26,14 @@ Every snippet in this repository must be:
 2. Add `my-new-snippet.php` — the plain PHP version (`<?php` + `defined( 'ABSPATH' ) || exit;` guard at the top).
 3. Add `my-new-snippet.code-snippets.json` — the same code in [Code Snippets](https://wordpress.org/plugins/code-snippets/) plugin export format (same `code` field, without the opening `<?php` tag or the `ABSPATH` guard).
 4. Add `README.md` describing the snippet, following the structure used by the existing snippets.
-5. Add a row for it in the table in the root [`README.md`](README.md).
-6. Add an entry under `[Unreleased]` in [`CHANGELOG.md`](CHANGELOG.md).
+5. Add it to exactly one package in [`packages.json`](packages.json) (or propose a new package), and add a row for it in that package's table in the root [`README.md`](README.md).
+6. Add an entry under `[Unreleased]` in [`CHANGELOG.md`](CHANGELOG.md), naming its package, e.g. `**My new snippet** (Package selling) — …`.
 
 ## Code style
 
 - Match [WordPress PHP coding standards](https://developer.wordpress.org/coding-standards/wordpress-coding-standards/php/) (tab indentation, spaces inside parentheses, Yoda conditions where the original code uses them) — see [`.editorconfig`](.editorconfig).
 - Comments and documentation in this repository are written in English.
-- Before submitting, at minimum run `php -l` on any changed `.php` file and make sure changed `.code-snippets.json` files are valid JSON. CI will also check both.
+- Before submitting, at minimum run `php -l` on any changed `.php` file and `python3 tools/build_packages.py --check`, which checks that every snippet is in exactly one package and that each `.code-snippets.json` file's code matches its `.php` file. CI runs all of these too.
 
 ## Pull requests
 

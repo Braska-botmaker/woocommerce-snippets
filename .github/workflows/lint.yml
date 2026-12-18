@@ -40,3 +40,16 @@ jobs:
             python3 -m json.tool "$file" > /dev/null || status=1
           done < <(find . -name '*.code-snippets.json' -print0)
           exit $status
+
+  packages:
+    name: packages.json check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Every snippet in exactly one package, JSON matches PHP
+        run: python3 tools/build_packages.py --check
