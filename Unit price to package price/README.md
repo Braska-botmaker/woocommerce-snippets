@@ -85,6 +85,7 @@ The cart line has the CSS class `wcsnip-package-line` for styling.
 
 ## Notes
 
+- To show the package size next to the price on product cards (e.g. `522 Kč / 6 pcs`), add the [Units per package shortcode](../Units%20per%20package%20shortcode/) snippet.
 - Shares its `wcsnip_package_*` helper functions with the [Stock quantity per package display](../Stock%20quantity%20per%20package%20display/) snippet (same attribute/exclusion convention). Both snippets guard their function declarations with `function_exists()`, so it's safe to use either one alone or both together.
 - With WCML multi-currency, the cart price is the database price converted with WCML's **exchange rate**. Prices entered manually per currency (*custom prices* in WCML) are not used for package products. If you use them, return your own price from the `wcsnip_package_cart_unit_price` filter.
 - The database price is the product's `_price` meta (the active price, including a running sale), read directly so WCML can't convert it beforehand. With WPML, the default-language product is read first.
