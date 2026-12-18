@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-18
+
 ### Added
 
 - **Release packages** — snippets are grouped by topic into packages (Package selling, Multilingual, Checkout & emails, Catalog & product page, Security & performance), defined in `packages.json`. Every published GitHub release gets one Code Snippets import file and one `.zip` per package, plus `all-snippets`, built by `tools/build_packages.py` and attached by the new *Release packages* workflow. Package import files import every snippet inactive. CI now also checks that every snippet is in exactly one package and that each `.code-snippets.json` file's code matches its `.php` file.
@@ -59,6 +61,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - All snippets were generalized from their original store-specific implementations: hardcoded values (addresses, attribute slugs, SKU rules, text) were replaced with `define()` constants and `apply_filters()` hooks so each snippet can be configured without editing its logic.
 - **Custom pickup point checkout note** now ships with all text fields (`WCSNIP_PICKUP_NOTE_SHORT`, `WCSNIP_PICKUP_ADDRESS`, `WCSNIP_PICKUP_PHONE`, `WCSNIP_PICKUP_HOURS`) empty by default instead of placeholder example text. Nothing is printed at checkout or in order emails until at least one field is filled in, and any field left empty is silently skipped rather than shown as a blank line.
 
-[Unreleased]: https://github.com/Braska-botmaker/woocommerce-snippets/compare/v1.1.0...HEAD
+[Unreleased]: https://github.com/Braska-botmaker/woocommerce-snippets/compare/v1.2.0...HEAD
+[1.2.0]: https://github.com/Braska-botmaker/woocommerce-snippets/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/Braska-botmaker/woocommerce-snippets/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/Braska-botmaker/woocommerce-snippets/releases/tag/v1.0.0
