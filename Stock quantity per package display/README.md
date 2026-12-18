@@ -4,13 +4,15 @@
 [![WordPress](https://img.shields.io/badge/WordPress-6.0%2B-21759B?logo=wordpress&logoColor=white)](README.md#requirements)
 [![WooCommerce](https://img.shields.io/badge/WooCommerce-7.0%2B-96588A?logo=woocommerce&logoColor=white)](README.md#requirements)
 
-Displays WooCommerce stock quantity as a number of **packages** on the frontend, while stock in the database stays in units — and converts ordered quantities back to units when an order reduces stock.
+Displays WooCommerce stock quantity as a number of **packages** on the frontend, while stock in the database stays in units — and keeps that stock correct in units whenever an order reduces it, is edited in wp-admin, or is refunded.
 
 ## What it does
 
 1. **Frontend stock text**: the first number in WooCommerce's stock HTML (e.g. "54 in stock") is swapped for `floor(units_in_stock / units_per_package)`. The original wording and translations are kept — only the number changes. Backorder messaging is left untouched.
 2. **Stock reduction**: when an order is placed, the ordered quantity (entered in packages) is multiplied back into units before WooCommerce reduces stock, so the database quantity stays accurate in units.
-3. **Exclusions**: any product whose SKU ends with a configurable suffix (default `Q`) is shown/handled in plain units.
+3. **Editing orders in wp-admin / REST API**: when an order is saved (*Update*, a status change, adding/removing/editing items), WooCommerce compares the item quantity (packages) with the stock it already took (units) and "corrects" the difference — e.g. it puts 5 units back for a 1 × 6-pack line, with an *Adjusted stock* order note. For products sold by package, this adjustment is done in units instead, so a status change no longer changes stock, and editing a quantity adds/removes whole packages.
+4. **Refunds**: with *Restock refunded items* ticked, the refunded quantity is put back in stock as units (packages × units per package), not as the number of packages. The `_reduced_stock` / `_restock_refunded_items` item meta stay in units, so later edits and cancellations add up.
+5. **Exclusions**: any product whose SKU ends with a configurable suffix (default `Q`) is shown/handled in plain units.
 
 ## Requirements
 
@@ -58,4 +60,6 @@ Edit the constants at the top of the file, or hook into the filters from your th
 ## Notes
 
 - Only affects products with **Manage stock** enabled at the product/variation level.
+- The admin and refund handling (points 3 and 4) only take over for products sold by package; everything else is left to WooCommerce. A refund that contains at least one package product is restocked entirely by this snippet, the same way WooCommerce would do it (order notes, `woocommerce_restock_refunded_item` action), just in units.
+- In the Code Snippets plugin, keep the scope **Run everywhere**: the stock conversion must also run in wp-admin, the REST API and cron, not only on the front end. Running the frontend part only (e.g. scope *Only run on site front-end*) makes wp-admin status changes and refunds count packages as units.
 - The stock text replacement uses a "first number in the string" pattern match, so it works with WooCommerce's default stock strings out of the box; a heavily customized stock HTML string may need adjusting.

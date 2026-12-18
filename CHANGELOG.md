@@ -16,6 +16,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Language switcher shortcode** — `[wcsnip_language_switcher]` prints a minimal unstyled text switcher (current language as text, others linking to the translated page) for WPML or Polylang. Labels, separator, shortcode tag and the hiding of untranslated languages are configurable.
 - **Link previews without author** — removes `author_name` / `author_url` from WordPress oEmbed responses so link previews in Discord, Slack, Teams etc. don't show the WordPress username. The removed fields are configurable per post.
 
+### Changed
+
+- **Unit price to package price** — an optional "Pack of 6 · 87 Kč/pc" line under each package item's name on the cart page (`WCSNIP_PACKAGE_CART_LINE`, translatable via a `locale => format` array), and, with WCML multi-currency, a checkout safeguard (`WCSNIP_PACKAGE_PRICE_GUARD`). It refuses to create an order whose package price is more than 2× off the expected price in the order currency, logs the details, and asks the customer to reload the checkout.
+
+### Fixed
+
+- **Unit price to package price** — the cart page and mini cart now show the package price per line: they printed their lines before WooCommerce recalculated the totals, so a line showed the unit price while the total counted the package price. With WooCommerce Multilingual multi-currency, the cart price is now computed from the database price converted to the current currency on every calculation, instead of the price stored when the item was added. A currency switch mid-visit could otherwise charge the same number in the other currency (e.g. 19.08 EUR as 19.08 CZK).
+- **Stock quantity per package display** — stock now stays correct in units outside the checkout too. Saving an order in wp-admin or via the REST API (*Update*, a status change, editing items) used to make WooCommerce compare the item quantity in packages with the stock already taken in units and put stock back by mistake (e.g. 5 units for a 1 × 6-pack line); for products sold by package, that adjustment is now done in units. Refunds with *Restock refunded items* now put units back in stock (packages × units per package) instead of the number of packages.
+
 ## [1.1.0] - 2026-09-23
 
 ### Added
