@@ -24,6 +24,7 @@ What you expected to happen instead.
 - WordPress version:
 - WooCommerce version:
 - PHP version:
+- Related plugins and versions, if the snippet needs them (WPML / WooCommerce Multilingual, Polylang, Bricks Builder, ...):
 - Installation method: plain PHP / Code Snippets plugin
 - Any constants/filters you've overridden:
 

@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **Order email language by country** — on WPML + WooCommerce Multilingual stores, sets the order language (`wpml_language` order meta) to a fallback language (`en` by default) for customers whose billing (or shipping) country isn't in `WCSNIP_ORDER_LANG_KEEP_COUNTRIES`, so their order emails aren't sent in the store's local language. Hooks into both the classic and the block checkout, skips languages that aren't active in WPML, and changes nothing until the country list is filled in. A `wcsnip_order_lang_for_country` filter allows per-country mappings.
+- **WCML currency by checkout country** — in WCML's *Client location* currency mode, the currency follows the country the customer entered at checkout (the submitted form first, then the session's shipping and billing country) instead of the IP alone, so it stops jumping between pages with iCloud Private Relay, VPNs etc. Shipping or billing preference is configurable.
+- **Bricks archive filters available options** — the Bricks "Products filter" element on product taxonomy archives offers only the term and stock-status options that at least one product in the current archive has. It respects catalog visibility and the "hide out of stock" setting, and is cached per term and language in a transient that WooCommerce invalidates automatically.
+- **Block bots from cart actions** — bots following `?add-to-cart=`, `?remove_item=` or `?undo_item=` links get an empty 403 before WooCommerce creates a cart session. Facebook and Instagram in-app browsers are always allowed, and the parameters, bot pattern and allow pattern are configurable.
+- **Language switcher shortcode** — `[wcsnip_language_switcher]` prints a minimal unstyled text switcher (current language as text, others linking to the translated page) for WPML or Polylang. Labels, separator, shortcode tag and the hiding of untranslated languages are configurable.
+- **Link previews without author** — removes `author_name` / `author_url` from WordPress oEmbed responses so link previews in Discord, Slack, Teams etc. don't show the WordPress username. The removed fields are configurable per post.
+
 ## [1.1.0] - 2026-09-23
 
 ### Added

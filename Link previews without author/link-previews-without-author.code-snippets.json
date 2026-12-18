@@ -1,0 +1,16 @@
+{
+    "generator": "Code Snippets v3.9.6",
+    "date_created": "2026-12-18 00:00",
+    "snippets": [
+        {
+            "id": 7,
+            "name": "Link previews without author",
+            "desc": "<p>Removes author_name and author_url from WordPress oEmbed responses, so link previews in Discord, Slack, Teams etc. don't show the WordPress username.</p>",
+            "code": "/**\n * Snippet: Link Previews Without Author\n *\n * Removes the author from WordPress oEmbed responses, so link previews in\n * Discord, Slack, Microsoft Teams and similar apps no longer show the\n * WordPress username of whoever published the page.\n *\n * WordPress advertises an oEmbed endpoint on every post/page, and its\n * response contains `author_name` and `author_url` \u2014 the author's display\n * name (often the login name) and their author-archive URL. Discord prints\n * that name above the preview title. This snippet strips both fields.\n *\n * Requirements:\n *   - WordPress (no WooCommerce needed)\n *\n * Configuration:\n *   Works out of the box. Change the fields that are removed with the\n *   constant below or the `wcsnip_oembed_hidden_fields` filter.\n *\n * @link https://github.com/Braska-botmaker/woocommerce-snippets\n */\n\n/**\n * Comma-separated list of oEmbed response fields to remove.\n */\nif ( ! defined( 'WCSNIP_OEMBED_HIDDEN_FIELDS' ) ) {\n\tdefine( 'WCSNIP_OEMBED_HIDDEN_FIELDS', 'author_name, author_url' );\n}\n\nadd_filter( 'oembed_response_data', 'wcsnip_oembed_hide_author', 20, 2 );\n\n/**\n * Strip the configured fields from the oEmbed response.\n *\n * @param array   $data The oEmbed response data.\n * @param WP_Post $post The post being embedded.\n * @return array\n */\nfunction wcsnip_oembed_hide_author( $data, $post = null ) {\n\tif ( ! is_array( $data ) ) {\n\t\treturn $data;\n\t}\n\n\t$fields = array_filter( array_map( 'trim', explode( ',', (string) WCSNIP_OEMBED_HIDDEN_FIELDS ) ) );\n\n\t/**\n\t * Fields to remove from this post's oEmbed response. Return an empty\n\t * array to keep the author for a given post or post type.\n\t *\n\t * @param string[] $fields Field names.\n\t * @param WP_Post  $post   The post being embedded.\n\t */\n\t$fields = (array) apply_filters( 'wcsnip_oembed_hidden_fields', array_values( $fields ), $post );\n\n\tforeach ( $fields as $field ) {\n\t\tunset( $data[ $field ] );\n\t}\n\n\treturn $data;\n}",
+            "scope": "global",
+            "active": true,
+            "modified": "2026-12-18 00:00:00",
+            "revision": "1"
+        }
+    ]
+}

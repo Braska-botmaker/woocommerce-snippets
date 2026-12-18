@@ -38,8 +38,14 @@ Every snippet here started life on a real, live WordPress/WooCommerce store, the
 | [Stock quantity per package display](Stock%20quantity%20per%20package%20display/) | Shows stock as a number of packages on the frontend while keeping stock stored in units in the database. |
 | [Custom pickup point checkout note](Custom%20pickup%20point%20checkout%20note/) | Adds a short note under the selected Local Pickup shipping option at checkout, and full pickup details in order emails. |
 | [Custom order email notice](Custom%20order%20email%20notice/) | Adds a short custom message (e.g. a temporary dispatch-delay announcement) to WooCommerce customer order emails — the "Processing order" email by default, with optional per-language text. |
+| [Order email language by country](Order%20email%20language%20by%20country/) | WPML + WooCommerce Multilingual: sends order emails in a fallback language (English by default) to customers outside the countries you list. |
+| [WCML currency by checkout country](WCML%20currency%20by%20checkout%20country/) | WooCommerce Multilingual: picks the currency from the country entered at checkout instead of the IP address alone, so it doesn't jump between pages. |
+| [Bricks archive filters available options](Bricks%20archive%20filters%20available%20options/) | Bricks "Products filter" on product archives offers only the options that at least one product in the current archive has. |
+| [Block bots from cart actions](Block%20bots%20from%20cart%20actions/) | Bots and crawlers following `?add-to-cart=` / `?remove_item=` / `?undo_item=` links get a 403 before WooCommerce touches the cart. |
+| [Language switcher shortcode](Language%20switcher%20shortcode/) | `[wcsnip_language_switcher]` prints a minimal text switcher (e.g. `CZ \| EN`) for WPML or Polylang, styled by your theme or page builder. |
+| [Link previews without author](Link%20previews%20without%20author/) | Removes the author from WordPress oEmbed responses, so Discord, Slack and Teams link previews don't show the WordPress username. |
 
-Not every future snippet in this repo will necessarily touch WooCommerce — some may be plain WordPress. Each one lists its own requirements in its folder's `README.md`.
+Not every snippet here touches WooCommerce — some are plain WordPress (e.g. *Link previews without author*, *Language switcher shortcode*), and some need a specific plugin such as WPML / WooCommerce Multilingual, Polylang or Bricks Builder. Each one lists its own requirements in its folder's `README.md`.
 
 ## What's in each folder
 
@@ -77,7 +83,7 @@ Then open the snippet's own README for its configuration — store-specific valu
 
 - WordPress
 - PHP 7.4+
-- Some snippets additionally require [WooCommerce](https://woocommerce.com/) — check the individual snippet's `README.md`.
+- Some snippets additionally require [WooCommerce](https://woocommerce.com/), and a few need a specific plugin (WPML / WooCommerce Multilingual, Polylang, Bricks Builder) — check the individual snippet's `README.md`.
 
 ## Contributing
 
